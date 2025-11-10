@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Relatórios</h1>
+
+<h2 class="fs-5 mt-3">Vacinas nos últimos 30 dias</h2>
+<table class="table table-sm">
+  <thead><tr><th>Data</th><th>Vacina</th><th>Animal</th></tr></thead>
+  <tbody>
+    {% for v in ultimas %}
+      <tr><td>{{ v.data_aplicacao }}</td><td>{{ v.nome }}</td><td>{{ v.animal.brinco }}</td></tr>
+    {% empty %}
+      <tr><td colspan="3">Sem registros no período.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="fs-5 mt-4">Top tipos de vacinas (nomes distintos)</h2>
+<ol>
+  {% for x in top %}
+    <li>{{ x.nome }}</li>
+  {% empty %}
+    <li>Sem dados</li>
+  {% endfor %}
+</ol>
+{% endblock %}

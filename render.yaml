@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: sauderural
+    env: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: PYTHONPATH=backend gunicorn sauderural.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - fromGroup: sauderural-env

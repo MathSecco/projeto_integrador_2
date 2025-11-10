@@ -1,0 +1,29 @@
+{
+  "name": "projeto_integrador_2",
+  "version": "1.0.0",
+  "description": "Sistema rural de saude - Projeto Integrador 2 UNIVESP",
+  "author": "Matheus Seco Bezerra",
+  "scripts": {
+    "format": "prettier . --write",
+    "check-format": "prettier . --check",
+    "makemigrations": "python ./backend/manage.py makemigrations",
+    "migrate": "python ./backend/manage.py migrate",
+    "venv": "source venv/bin/activate",
+    "requirements": "pip install -r requirements.txt",
+    "freeze": "pip freeze > requirements.txt",
+    "db-shell": "python ./backend/manage.py dbshell",
+    "dev": "npm run check-format && concurrently \"npm run build:css\" \"npm run run:dev\"",
+    "build:css": "tailwindcss -i ./input.css -o ./backend/static/css/output.css --watch",
+    "run:dev": "python backend/manage.py runserver"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "4.1.5"
+  },
+  "devDependencies": {
+    "autoprefixer": "10.4.21",
+    "concurrently": "8.2.2",
+    "prettier": "3.5.3",
+    "prettier-plugin-tailwindcss": "0.6.11",
+    "tailwindcss": "4.1.5"
+  }
+}

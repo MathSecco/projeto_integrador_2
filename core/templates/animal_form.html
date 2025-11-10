@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Novo Animal</h1>
+<form method="post" class="mt-3">
+  {% csrf_token %}
+  <div class="mb-2">
+    <label class="form-label">Brinco</label>
+    <input required name="brinco" class="form-control">
+  </div>
+  <div class="mb-2">
+    <label class="form-label">Nome</label>
+    <input name="nome" class="form-control">
+  </div>
+  <div class="mb-2">
+    <label class="form-label">Sexo</label>
+    <select name="sexo" class="form-select">
+      <option value="F">Fêmea</option><option value="M">Macho</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Data de Nascimento</label>
+    <input type="date" name="data_nascimento" class="form-control">
+  </div>
+  <button class="btn btn-primary">Salvar</button>
+</form>
+{% endblock %}

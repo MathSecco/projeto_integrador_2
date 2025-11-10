@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Registrar Vacina — {{ animal.brinco }}</h1>
+<form method="post" class="mt-3">
+  {% csrf_token %}
+  <div class="mb-2">
+    <label class="form-label">Nome da Vacina</label>
+    <input required name="nome" class="form-control" placeholder="Brucelose, Aftosa, etc.">
+  </div>
+  <div class="mb-2">
+    <label class="form-label">Data de Aplicação</label>
+    <input required type="date" name="data_aplicacao" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Observações</label>
+    <textarea name="observacoes" rows="3" class="form-control"></textarea>
+  </div>
+  <button class="btn btn-primary">Salvar</button>
+</form>
+{% endblock %}
