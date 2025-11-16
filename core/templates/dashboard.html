@@ -1,37 +1,120 @@
 {% extends "base.html" %}
+{% block title %}Gestão Sanitária{% endblock %}
+
 {% block content %}
-<h1 class="mb-4">Gestão Sanitária</h1>
-<div class="row g-3">
-  <div class="col-md-4">
-    <div class="card"><div class="card-body">
-      <h6>Total de Animais</h6><p class="fs-3">{{ kpis.total_animais }}</p>
-    </div></div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <!-- Coluna esquerda: Cadastro + Histórico -->
+  <div class="lg:col-span-2 space-y-6">
+
+    <!-- Cadastro de Animal -->
+    <div class="bg-white rounded shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Cadastro de Animal</h2>
+      <form method="post" class="grid md:grid-cols-2 gap-4">
+        {% csrf_token %}
+        <div class="md:col-span-1">
+          <label class="block text-sm font-medium mb-1">Nome</label>
+          <input name="nome" class="w-full border rounded px-3 py-2" placeholder="Vaca Marrom" />
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-sm font-medium mb-1">Espécie</label>
+          <input name="especie" class="w-full border rounded px-3 py-2" placeholder="Bovina" />
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-sm font-medium mb-1">Data de Nascimento</label>
+          <input type="date" name="data_nascimento" class="w-full border rounded px-3 py-2" />
+        </div>
+        <div class="md:col-span-1">
+          <label class="block text-sm font-medium mb-1">Número de Identificação</label>
+          <input name="numero_identificacao" class="w-full border rounded px-3 py-2" placeholder="1001" />
+        </div>
+        <div class="md:col-span-2 mt-2">
+          <button class="w-full bg-primario text-white py-2 rounded hover:bg-green-900">
+            Salvar
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Histórico -->
+    <div class="bg-white rounded shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Histórico</h2>
+      <table class="w-full text-sm">
+        <thead class="border-b">
+          <tr>
+            <th class="text-left py-2">Data</th>
+            <th class="text-left py-2">Vacina</th>
+            <th class="text-left py-2">Animal</th>
+            <th class="text-left py-2">Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for v in historico %}
+            <tr class="border-b">
+              <td class="py-2">{{ v.data_aplicacao|date:"d/m/Y" }}</td>
+              <td class="py-2">{{ v.nome }}</td>
+              <td class="py-2">{{ v.animal.brinco }}</td>
+              <td class="py-2">{{ v.observacoes|default:"-" }}</td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4" class="py-4 text-center text-gray-500">
+                Nenhum registro sanitário ainda.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
   </div>
-  <div class="col-md-4">
-    <div class="card"><div class="card-body">
-      <h6>Vacinas Registradas</h6><p class="fs-3">{{ kpis.total_vacinas }}</p>
-    </div></div>
-  </div>
-  <div class="col-md-4">
-    <div class="card"><div class="card-body">
-      <h6>Alertas Pendentes (últ. 180d)</h6><p class="fs-3">{{ kpis.pendentes|length }}</p>
-    </div></div>
+
+  <!-- Coluna direita: Alertas + Relatórios -->
+  <div class="space-y-6">
+
+    <!-- Alertas -->
+    <div class="bg-white rounded shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Alertas</h2>
+      {% if animais_pendentes %}
+        <ul class="space-y-2 text-sm">
+          {% for a in animais_pendentes %}
+            <li class="border rounded p-3 flex items-center gap-2">
+              <span class="inline-block w-2 h-2 rounded-full bg-yellow-400"></span>
+              <div>
+                <p class="font-semibold">Animal {{ a.brinco }} — {{ a.nome }}</p>
+                <p class="text-gray-600 text-xs">
+                  Possível pendência de vacinação (últimos 180 dias).
+                </p>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-gray-600 text-sm">Nenhum alerta pendente no momento.</p>
+      {% endif %}
+    </div>
+
+    <!-- Relatórios -->
+    <div class="bg-white rounded shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Relatórios</h2>
+      <p class="text-sm text-gray-700 mb-4">
+        Acesse os relatórios de vacinas e tratamentos registrados.
+      </p>
+      <a href="{% url 'relatorios' %}"
+         class="inline-block w-full text-center bg-primario text-white py-2 rounded hover:bg-green-900">
+        Vacinas e Tratamentos
+      </a>
+    </div>
+
+    <!-- KPIs simples -->
+    <div class="bg-white rounded shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Gestão Sanitária</h2>
+      <ul class="text-sm space-y-1">
+        <li><strong>Total de Animais:</strong> {{ total_animais }}</li>
+        <li><strong>Vacinas Registradas:</strong> {{ total_vacinas }}</li>
+        <li><strong>Alertas Pendentes (últ. 180d):</strong> {{ animais_pendentes|length }}</li>
+      </ul>
+    </div>
+
   </div>
 </div>
-
-<h2 class="mt-4 fs-4">Animais com possível pendência</h2>
-<table class="table table-sm">
-  <thead><tr><th>Brinco</th><th>Nome</th><th></th></tr></thead>
-  <tbody>
-    {% for a in kpis.pendentes %}
-      <tr>
-        <td>{{ a.brinco }}</td>
-        <td>{{ a.nome }}</td>
-        <td><a href="{% url 'animal_detail' a.id %}">Abrir</a></td>
-      </tr>
-    {% empty %}
-      <tr><td colspan="3">Sem pendências detectadas.</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
 {% endblock %}

@@ -1,20 +1,42 @@
 {% extends "base.html" %}
+{% block title %}Registro de Vacina{% endblock %}
+
 {% block content %}
-<h1>Registrar Vacina — {{ animal.brinco }}</h1>
-<form method="post" class="mt-3">
-  {% csrf_token %}
-  <div class="mb-2">
-    <label class="form-label">Nome da Vacina</label>
-    <input required name="nome" class="form-control" placeholder="Brucelose, Aftosa, etc.">
-  </div>
-  <div class="mb-2">
-    <label class="form-label">Data de Aplicação</label>
-    <input required type="date" name="data_aplicacao" class="form-control">
-  </div>
-  <div class="mb-3">
-    <label class="form-label">Observações</label>
-    <textarea name="observacoes" rows="3" class="form-control"></textarea>
-  </div>
-  <button class="btn btn-primary">Salvar</button>
-</form>
+<div class="bg-white rounded shadow max-w-md mx-auto p-6">
+  <h1 class="text-2xl font-bold mb-4">Registro de Vacina</h1>
+
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Animal id</label>
+      <input class="w-full border rounded px-3 py-2 bg-gray-50"
+             value="{{ animal.id }}" readonly />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Data</label>
+      <input type="date" name="data_aplicacao" required
+             class="w-full border rounded px-3 py-2" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Vacina</label>
+      <input name="nome" required
+             class="w-full border rounded px-3 py-2"
+             placeholder="Aftosa, Brucelose, etc." />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Notas</label>
+      <textarea name="observacoes" rows="3"
+                class="w-full border rounded px-3 py-2"
+                placeholder="Observações relevantes"></textarea>
+    </div>
+
+    <button class="w-full bg-primario text-white py-2 rounded hover:bg-green-900">
+      Salvar
+    </button>
+  </form>
+</div>
 {% endblock %}

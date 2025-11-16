@@ -21,6 +21,10 @@ class Animal(models.Model):
 
     brinco = models.CharField(max_length=BRINCO_MAX, unique=True)
     nome = models.CharField(max_length=100, blank=True)
+
+    especie = models.CharField(max_length=50, blank=True)  # NOVO
+    numero_identificacao = models.CharField(max_length=50, blank=True)  # NOVO
+
     data_nascimento = models.DateField(null=True, blank=True)
     sexo = models.CharField(max_length=1, choices=SEXO_CHOICES, default="F")
 

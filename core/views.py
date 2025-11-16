@@ -17,6 +17,29 @@ def home(request: HttpRequest) -> HttpResponse:
 
 @login_required
 def dashboard(request: HttpRequest) -> HttpResponse:
+    if request.method == "POST":
+        nome = request.POST.get("nome") or ""
+        especie = request.POST.get("especie") or ""
+        numero_identificacao = request.POST.get("numero_identificacao") or ""
+        data_nascimento_str = request.POST.get("data_nascimento") or ""
+
+        data_nascimento = None
+        if data_nascimento_str:
+            try:
+                data_nascimento = date.fromisoformat(data_nascimento_str)
+            except ValueError:
+                data_nascimento = None
+
+        animal = Animal.objects.create(
+            brinco=numero_identificacao or nome or "SEM-BRINCO",
+            nome=nome,
+            especie=especie,
+            numero_identificacao=numero_identificacao,
+            data_nascimento=data_nascimento,
+        )
+        messages.success(request, "Animal cadastrado com sucesso!")
+        return redirect("animal_detail", pk=animal.pk)
+
     total_animais = Animal.objects.count()
     total_vacinas = Vacina.objects.count()
 
@@ -27,12 +50,15 @@ def dashboard(request: HttpRequest) -> HttpResponse:
         .order_by("brinco")[:10]
     )
 
-    kpis = {
+    historico = Vacina.objects.select_related("animal").order_by("-data_aplicacao")[:5]
+
+    context = {
         "total_animais": total_animais,
         "total_vacinas": total_vacinas,
-        "pendentes": animais_pendentes,
+        "animais_pendentes": animais_pendentes,
+        "historico": historico,
     }
-    return render(request, "dashboard.html", {"kpis": kpis})
+    return render(request, "dashboard.html", context)
 
 
 def login_view(request: HttpRequest) -> HttpResponse:
@@ -116,11 +142,16 @@ def animal_create(request: HttpRequest) -> HttpResponse:
         brinco = request.POST.get("brinco") or ""
         nome = request.POST.get("nome") or ""
         sexo = request.POST.get("sexo") or "F"
+        especie = request.POST.get("especie") or ""
+        numero_identificacao = request.POST.get("numero_identificacao") or ""
         data_nasc = request.POST.get("data_nascimento") or None
+
         animal = Animal.objects.create(
-            brinco=brinco,
+            brinco=brinco or numero_identificacao or nome or "SEM-BRINCO",
             nome=nome,
             sexo=sexo,
+            especie=especie,
+            numero_identificacao=numero_identificacao,
             data_nascimento=data_nasc or None,
         )
         return redirect("animal_detail", pk=animal.pk)
@@ -149,7 +180,26 @@ def vacina_create(request: HttpRequest, animal_id: int) -> HttpResponse:
 
 @login_required
 def relatorios(request: HttpRequest) -> HttpResponse:
-    trinta = date.today() - timedelta(days=30)
-    ultimas = Vacina.objects.filter(data_aplicacao__gte=trinta)[:20]
-    top = Vacina.objects.values("nome").order_by().distinct()[:5]
-    return render(request, "relatorios.html", {"ultimas": ultimas, "top": top})
+    data_inicio_str = request.GET.get("data_inicio") or ""
+    data_fim_str = request.GET.get("data_fim") or ""
+
+    qs = Vacina.objects.select_related("animal").all()
+
+    try:
+        if data_inicio_str:
+            data_inicio = date.fromisoformat(data_inicio_str)
+            qs = qs.filter(data_aplicacao__gte=data_inicio)
+        if data_fim_str:
+            data_fim = date.fromisoformat(data_fim_str)
+            qs = qs.filter(data_aplicacao__lte=data_fim)
+    except ValueError:
+        messages.error(request, "Datas em formato inválido. Use o seletor de datas.")
+
+    registros = qs.order_by("-data_aplicacao")[:100]
+
+    context = {
+        "registros": registros,
+        "data_inicio": data_inicio_str,
+        "data_fim": data_fim_str,
+    }
+    return render(request, "relatorios.html", context)

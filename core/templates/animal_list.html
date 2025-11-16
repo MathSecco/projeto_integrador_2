@@ -1,23 +1,55 @@
 {% extends "base.html" %}
+{% block title %}Animais{% endblock %}
+
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="m-0">Animais</h1>
-  <a class="btn btn-primary" href="{% url 'animal_create' %}">Novo Animal</a>
+<div class="bg-white rounded shadow p-6">
+  <div class="flex items-center justify-between mb-4">
+    <div>
+      <h1 class="text-2xl font-bold">Animais</h1>
+      <p class="text-sm text-gray-600">Cadastro e consulta dos animais do rebanho.</p>
+    </div>
+    <a href="{% url 'animal_create' %}"
+       class="bg-primario text-white px-4 py-2 rounded hover:bg-green-900 text-sm">
+      + Novo Animal
+    </a>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="border-b bg-gray-50">
+        <tr>
+          <th class="text-left py-2 px-2">Brinco</th>
+          <th class="text-left py-2 px-2">Nome</th>
+          <th class="text-left py-2 px-2">Sexo</th>
+          <th class="text-left py-2 px-2">Nasc.</th>
+          <th class="py-2 px-2"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in animais %}
+          <tr class="border-b hover:bg-gray-50">
+            <td class="py-2 px-2">{{ a.brinco }}</td>
+            <td class="py-2 px-2">{{ a.nome|default:"-" }}</td>
+            <td class="py-2 px-2">{{ a.get_sexo_display }}</td>
+            <td class="py-2 px-2">
+              {{ a.data_nascimento|date:"d/m/Y"|default:"-" }}
+            </td>
+            <td class="py-2 px-2 text-right">
+              <a href="{% url 'animal_detail' a.id %}"
+                 class="text-primario hover:underline">
+                Abrir
+              </a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="py-6 text-center text-gray-500">
+              Nenhum animal cadastrado.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </div>
-<table class="table table-striped">
-  <thead><tr><th>Brinco</th><th>Nome</th><th>Sexo</th><th>Nasc.</th><th></th></tr></thead>
-  <tbody>
-    {% for a in animais %}
-      <tr>
-        <td>{{ a.brinco }}</td>
-        <td>{{ a.nome }}</td>
-        <td>{{ a.sexo }}</td>
-        <td>{{ a.data_nascimento }}</td>
-        <td><a href="{% url 'animal_detail' a.id %}">Abrir</a></td>
-      </tr>
-    {% empty %}
-      <tr><td colspan="5">Nenhum animal cadastrado.</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
 {% endblock %}

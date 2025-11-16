@@ -1,33 +1,101 @@
 {% extends "base.html" %}
+{% block title %}Prontuário Animal{% endblock %}
+
 {% block content %}
-<h1>Prontuário do Animal</h1>
-<div class="card mb-3">
-  <div class="card-body">
-    <p><strong>Brinco:</strong> {{ animal.brinco }}</p>
-    <p><strong>Nome:</strong> {{ animal.nome }}</p>
-    <p><strong>Sexo:</strong> {{ animal.sexo }}</p>
-    <p><strong>Nascimento:</strong> {{ animal.data_nascimento }}</p>
+<div class="bg-white rounded shadow p-6">
+  <h1 class="text-2xl font-bold mb-4">Prontuário Animal</h1>
+
+  <!-- Abas -->
+  <div class="border-b mb-4 flex space-x-4 text-sm">
+    <button class="py-2 px-1 border-b-2 border-primario font-semibold">
+      Identificação
+    </button>
+    <button class="py-2 px-1 text-gray-500 cursor-default">
+      Saúde
+    </button>
+    <button class="py-2 px-1 text-gray-500 cursor-default">
+      Vacinas
+    </button>
+    <button class="py-2 px-1 text-gray-500 cursor-default">
+      Tratamentos
+    </button>
+  </div>
+
+  <!-- Identificação -->
+  <div class="grid md:grid-cols-2 gap-4 mb-6">
+    <div>
+      <label class="block text-sm font-medium mb-1">Animal id</label>
+      <input class="w-full border rounded px-3 py-2 bg-gray-50" value="{{ animal.id }}" readonly />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Nome</label>
+      <input class="w-full border rounded px-3 py-2 bg-gray-50" value="{{ animal.nome }}" readonly />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Data de nascimento</label>
+      <input class="w-full border rounded px-3 py-2 bg-gray-50"
+             value="{{ animal.data_nascimento|date:'d/m/Y' }}" readonly />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Sexo</label>
+      <input class="w-full border rounded px-3 py-2 bg-gray-50"
+             value="{{ animal.get_sexo_display }}" readonly />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Espécie</label>
+      <input class="w-full border rounded px-3 py-2 bg-gray-50"
+             value="{{ animal.especie }}" readonly />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Número de Identificação</label>
+      <input class="w-full border rounded px-3 py-2 bg-gray-50"
+             value="{{ animal.numero_identificacao }}" readonly />
+    </div>
+  </div>
+
+  <!-- Vacinas -->
+  <div class="flex items-center justify-between mb-2">
+    <h2 class="text-lg font-semibold">Vacinas</h2>
+    <a class="bg-primario text-white text-sm px-3 py-1 rounded hover:bg-green-900"
+       href="{% url 'vacina_create' animal.id %}">
+      Registrar Vacina
+    </a>
+  </div>
+  <table class="w-full text-sm mb-4">
+    <thead class="border-b">
+      <tr>
+        <th class="text-left py-2">Data</th>
+        <th class="text-left py-2">Nome</th>
+        <th class="text-left py-2">Observações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for v in animal.vacinas.all %}
+        <tr class="border-b">
+          <td class="py-2">{{ v.data_aplicacao|date:"d/m/Y" }}</td>
+          <td class="py-2">{{ v.nome }}</td>
+          <td class="py-2">{{ v.observacoes|default:"-" }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="3" class="py-4 text-center text-gray-500">
+            Sem vacinas registradas.
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Placeholders Saúde / Tratamentos -->
+  <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-600">
+    <div class="border rounded p-3">
+      <h3 class="font-semibold mb-1">Saúde</h3>
+      <p>Funcionalidade prevista para registros de ocorrências clínicas.</p>
+    </div>
+    <div class="border rounded p-3">
+      <h3 class="font-semibold mb-1">Tratamentos</h3>
+      <p>Funcionalidade prevista para registros de tratamentos aplicados.</p>
+    </div>
   </div>
 </div>
-
-<div class="d-flex justify-content-between align-items-center mb-2">
-  <h2 class="fs-4 m-0">Vacinas</h2>
-  <a class="btn btn-sm btn-primary" href="{% url 'vacina_create' animal.id %}">
-    Registrar Vacina
-  </a>
-</div>
-<table class="table table-sm">
-  <thead><tr><th>Data</th><th>Nome</th><th>Obs.</th></tr></thead>
-  <tbody>
-    {% for v in animal.vacinas.all %}
-      <tr>
-        <td>{{ v.data_aplicacao }}</td>
-        <td>{{ v.nome }}</td>
-        <td>{{ v.observacoes }}</td>
-      </tr>
-    {% empty %}
-      <tr><td colspan="3">Sem vacinas registradas.</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
 {% endblock %}

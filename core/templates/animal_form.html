@@ -1,26 +1,41 @@
 {% extends "base.html" %}
+{% block title %}Novo Animal{% endblock %}
+
 {% block content %}
-<h1>Novo Animal</h1>
-<form method="post" class="mt-3">
-  {% csrf_token %}
-  <div class="mb-2">
-    <label class="form-label">Brinco</label>
-    <input required name="brinco" class="form-control">
-  </div>
-  <div class="mb-2">
-    <label class="form-label">Nome</label>
-    <input name="nome" class="form-control">
-  </div>
-  <div class="mb-2">
-    <label class="form-label">Sexo</label>
-    <select name="sexo" class="form-select">
-      <option value="F">Fêmea</option><option value="M">Macho</option>
-    </select>
-  </div>
-  <div class="mb-3">
-    <label class="form-label">Data de Nascimento</label>
-    <input type="date" name="data_nascimento" class="form-control">
-  </div>
-  <button class="btn btn-primary">Salvar</button>
-</form>
+<div class="bg-white rounded shadow max-w-lg mx-auto p-6">
+  <h1 class="text-2xl font-bold mb-4">Cadastro de Animal</h1>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    <div>
+      <label class="block text-sm font-medium mb-1">Brinco</label>
+      <input required name="brinco" class="w-full border rounded px-3 py-2" />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Nome</label>
+      <input name="nome" class="w-full border rounded px-3 py-2" />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Espécie</label>
+      <input name="especie" class="w-full border rounded px-3 py-2" />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Número de Identificação</label>
+      <input name="numero_identificacao" class="w-full border rounded px-3 py-2" />
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Sexo</label>
+      <select name="sexo" class="w-full border rounded px-3 py-2">
+        <option value="F">Fêmea</option>
+        <option value="M">Macho</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Data de Nascimento</label>
+      <input type="date" name="data_nascimento" class="w-full border rounded px-3 py-2" />
+    </div>
+    <button class="w-full bg-primario text-white py-2 rounded hover:bg-green-900">
+      Salvar
+    </button>
+  </form>
+</div>
 {% endblock %}
