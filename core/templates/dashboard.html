@@ -2,15 +2,21 @@
 {% block content %}
 <h1 class="mb-4">Gestão Sanitária</h1>
 <div class="row g-3">
-  <div class="col-md-4"><div class="card"><div class="card-body">
-    <h6>Total de Animais</h6><p class="fs-3">{{ kpis.total_animais }}</p>
-  </div></div></div>
-  <div class="col-md-4"><div class="card"><div class="card-body">
-    <h6>Vacinas Registradas</h6><p class="fs-3">{{ kpis.total_vacinas }}</p>
-  </div></div></div>
-  <div class="col-md-4"><div class="card"><div class="card-body">
-    <h6>Alertas Pendentes (últ. 180d)</h6><p class="fs-3">{{ kpis.pendentes|length }}</p>
-  </div></div></div>
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <h6>Total de Animais</h6><p class="fs-3">{{ kpis.total_animais }}</p>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <h6>Vacinas Registradas</h6><p class="fs-3">{{ kpis.total_vacinas }}</p>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <h6>Alertas Pendentes (últ. 180d)</h6><p class="fs-3">{{ kpis.pendentes|length }}</p>
+    </div></div>
+  </div>
 </div>
 
 <h2 class="mt-4 fs-4">Animais com possível pendência</h2>
@@ -18,7 +24,11 @@
   <thead><tr><th>Brinco</th><th>Nome</th><th></th></tr></thead>
   <tbody>
     {% for a in kpis.pendentes %}
-      <tr><td>{{ a.brinco }}</td><td>{{ a.nome }}</td><td><a href="/animais/{{a.id}}/">Abrir</a></td></tr>
+      <tr>
+        <td>{{ a.brinco }}</td>
+        <td>{{ a.nome }}</td>
+        <td><a href="{% url 'animal_detail' a.id %}">Abrir</a></td>
+      </tr>
     {% empty %}
       <tr><td colspan="3">Sem pendências detectadas.</td></tr>
     {% endfor %}

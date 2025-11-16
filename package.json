@@ -6,15 +6,15 @@
   "scripts": {
     "format": "prettier . --write",
     "check-format": "prettier . --check",
-    "makemigrations": "python ./backend/manage.py makemigrations",
-    "migrate": "python ./backend/manage.py migrate",
+    "makemigrations": "python3 manage.py makemigrations",
+    "migrate": "python3 manage.py migrate",
     "venv": "source venv/bin/activate",
     "requirements": "pip install -r requirements.txt",
     "freeze": "pip freeze > requirements.txt",
-    "db-shell": "python ./backend/manage.py dbshell",
+    "db-shell": "python3 manage.py dbshell",
     "dev": "npm run check-format && concurrently \"npm run build:css\" \"npm run run:dev\"",
-    "build:css": "tailwindcss -i ./input.css -o ./backend/static/css/output.css --watch",
-    "run:dev": "python backend/manage.py runserver"
+    "build:css": "tailwindcss -i ./input.css -o core/static/css/output.css --watch",
+    "run:dev": "python3 manage.py runserver"
   },
   "dependencies": {
     "@tailwindcss/cli": "4.1.5"

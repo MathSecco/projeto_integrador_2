@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+{% block title %}Perfil{% endblock %}
+
+{% block content %}
+<div class="bg-white p-8 rounded shadow-md max-w-4xl mx-auto space-y-8">
+  <!-- Header com avatar -->
+  <div class="flex items-center space-x-6 border-b pb-6">
+    <div class="w-20 h-20 rounded-full bg-primario text-white flex items-center justify-center text-3xl font-bold">
+      {{ user.username|slice:":1"|upper }}
+    </div>
+
+    <div>
+      <h2 class="text-3xl font-bold text-primario">
+        Olá, {{ user.get_full_name|default:user.username }} 👋
+      </h2>
+      <p class="text-gray-600">Bem-vindo à sua área de usuário.</p>
+    </div>
+  </div>
+
+  <!-- Dados do usuário -->
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="text-xl font-semibold text-destaque mb-2">📋 Seus dados</h3>
+      <ul class="text-gray-800 space-y-1">
+        <li><strong>Nome de usuário:</strong> {{ user.username }}</li>
+        <li><strong>E-mail:</strong> {{ user.email|default:"-" }}</li>
+        <li><strong>Nome completo:</strong> {{ user.get_full_name|default:"-" }}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-semibold text-destaque mb-2">📈 Atividade</h3>
+      <ul class="text-gray-800 space-y-1">
+        <li><strong>Último login:</strong> {{ user.last_login|date:"d/m/Y H:i" }}</li>
+        <li><strong>Cadastro em:</strong> {{ user.date_joined|date:"d/m/Y H:i" }}</li>
+        <li>🐄 Animais cadastrados: {{ total_animais }}</li>
+        <li>💉 Vacinas registradas: {{ total_vacinas }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Segurança -->
+  <div class="pt-4 border-t">
+    <h3 class="text-xl font-semibold text-destaque mb-2">🔐 Segurança</h3>
+    {# só deixa esse link se a rota existir #}
+    <a href="{% url 'alterar_senha' %}" class="text-secundario hover:underline">
+      Alterar senha
+    </a>
+  </div>
+
+  <!-- Ações -->
+  <div class="pt-4 border-t flex flex-wrap gap-4">
+    {# idem aqui: só mantenha se a rota 'editar_perfil' existir #}
+    <a href="{% url 'editar_perfil' %}"
+       class="bg-gray-200 text-gray-800 px-4 py-2 rounded hover:bg-gray-300 text-center">
+      ✏️ Editar perfil
+    </a>
+  </div>
+
+  <!-- Mensagens -->
+  {% if messages %}
+  <div>
+    {% for message in messages %}
+    <div class="text-green-800 bg-green-100 px-4 py-2 rounded mb-2">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

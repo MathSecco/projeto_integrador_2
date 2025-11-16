@@ -2,15 +2,18 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h1 class="m-0">Animais</h1>
-  <a class="btn btn-primary" href="/animais/novo/">Novo Animal</a>
+  <a class="btn btn-primary" href="{% url 'animal_create' %}">Novo Animal</a>
 </div>
 <table class="table table-striped">
   <thead><tr><th>Brinco</th><th>Nome</th><th>Sexo</th><th>Nasc.</th><th></th></tr></thead>
   <tbody>
     {% for a in animais %}
       <tr>
-        <td>{{ a.brinco }}</td><td>{{ a.nome }}</td><td>{{ a.sexo }}</td><td>{{ a.data_nascimento }}</td>
-        <td><a href="/animais/{{a.id}}/">Abrir</a></td>
+        <td>{{ a.brinco }}</td>
+        <td>{{ a.nome }}</td>
+        <td>{{ a.sexo }}</td>
+        <td>{{ a.data_nascimento }}</td>
+        <td><a href="{% url 'animal_detail' a.id %}">Abrir</a></td>
       </tr>
     {% empty %}
       <tr><td colspan="5">Nenhum animal cadastrado.</td></tr>

@@ -4,7 +4,8 @@
 {% block title %}Início{% endblock %}
 
 {% block fullwidth %}
-<section class="relative w-full h-[85vh] bg-cover bg-center" style="background-image: url('{% static 'src/home-cow-2.jpg' %}');">
+<section class="relative w-full h-[85vh] bg-cover bg-center"
+         style="background-image: url('{% static 'src/home-cow-2.jpg' %}');">
   <div class="absolute inset-0 bg-black/40"></div>
 
   <div class="relative z-10 h-full w-full flex flex-col justify-center items-start px-6 sm:px-16 text-left">
@@ -12,12 +13,12 @@
       Tecnologia simples no campo
     </h1>
     <p class="text-white mt-4 text-lg max-w-2xl drop-shadow">
-      Gerencie sua produção de leite com um sistema pensado para o pequeno produtor.
+      Substitua anotações manuais por um sistema web intuitivo, feito para regiões com conectividade limitada.
     </p>
 
     {% if user.is_authenticated %}
-      <a href="{% url 'registrar_ordenha' %}" class="mt-6 bg-secundario text-white px-6 py-2 rounded hover:bg-green-950 transition shadow">
-        Ir para Registro de Ordenha
+      <a href="{% url 'dashboard' %}" class="mt-6 bg-secundario text-white px-6 py-2 rounded hover:bg-green-950 transition shadow">
+        Ir para Dashboard
       </a>
     {% else %}
       <a href="{% url 'login' %}" class="mt-6 bg-secundario text-white px-6 py-2 rounded hover:bg-green-950 transition shadow">
